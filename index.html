@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>注册表单</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="main.js" defer></script>
+  </head>
+  <body>
+    <main class="card">
+      <h1 class="card__title">创建账号</h1>
+
+      <form class="form">
+        <div class="field">
+          <label class="field__label" for="username">昵称</label>
+          <input
+            class="input"
+            id="username"
+            name="username"
+            type="text"
+            value="猫小申"
+            autocomplete="nickname"
+          />
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="field__label" for="city">出生地</label>
+            <select class="input select" id="city" name="city">
+              <option value="beijing" selected>北京</option>
+              <option value="shanghai">上海</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <span class="field__label">性别</span>
+            <div class="group group--gender">
+              <label class="choice">
+                <input type="radio" name="gender" value="female" checked />
+                <span>女</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="gender" value="male" />
+                <span>男</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field__label">爱好</span>
+          <div class="group group--hobby">
+            <label class="choice">
+              <input type="checkbox" name="hobby" value="music" checked />
+              <span>音乐</span>
+            </label>
+            <label class="choice">
+              <input type="checkbox" name="hobby" value="reading" checked />
+              <span>阅读</span>
+            </label>
+            <label class="choice">
+              <input type="checkbox" name="hobby" value="sports" />
+              <span>运动</span>
+            </label>
+          </div>
+        </div>
+
+        <button class="btn" type="button">提交</button>
+      </form>
+    </main>
+  </body>
+</html>
