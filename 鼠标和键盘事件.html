@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>字符串处理</title>
+    <style>
+      /* flex 水平摆放 */
+      .container {
+        display: flex;
+        flex-wrap: wrap; /* 关键1：允许按钮换到下一行 */
+        justify-content: center; /* 关键2：让换行后的按钮水平居中 */
+        align-items: flex-start;
+        gap: 0;
+      }
+      /* 红蓝块：颜色变浅，文字不受影响 */
+      #div,
+      #div2 {
+        flex: 0 0 200px; /* 固定 200px，不拉伸 */
+        height: 200px;
+        color: #222; /* 文字深色，保证可读 */
+        font-weight: 600;
+        padding: 8px;
+        box-sizing: border-box;
+      }
+
+      #div {
+        background-color: #ff8a80; /* 浅红 */
+      }
+
+      #div2 {
+        background-color: #82b1ff; /* 浅蓝 */
+      }
+
+      /* 按钮：放大、居中、不压住色块 */
+      #btn {
+        flex: 0 0 100%; /* 独占一行，才能被 justify-content: center 居中 */
+        width: 200px;
+        margin: 16px auto 0; /* 双保险 */
+        padding: 12px 24px;
+        font-size: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div id="div">
+        <span>冒泡</span>
+        <div id="result"></div>
+      </div>
+      <div id="div2">
+        <span>阻止冒泡</span>
+        <div id="result2"></div>
+      </div>
+      <button id="btn">点击我</button>
+    </div>
+    <div>
+      <p id="keydown">按下键盘时，监听事件会触发</p>
+      <p id="keyup">松开键盘时，监听事件会触发</p>
+    </div>
+    <script>
+      //字符串处理
+      //点击事件监听
+      const button = document.querySelector("#btn");
+      //冒泡事件监听
+      // //冒泡事件监听
+      // 点击按钮后,事件有内到外从下到上冒泡/传播,
+      //按钮在div里面, 点击按钮时,会先触发按钮的点击事件,再触发div的点击事件
+      const results = document.querySelector("#result");
+      button.addEventListener("click", () => {
+        console.log("div");
+        results.innerHTML += "div click<br />";
+      });
+      button.addEventListener("click", () => {
+        console.log("button");
+        results.innerHTML += "button click<br />";
+      });
+      //阻止冒泡事件
+      const results2 = document.querySelector("#result2");
+
+      button.addEventListener("click", (event) => {
+        event.stopPropagation(); // 阻止冒泡
+        results2.innerHTML += "button click<br />";
+      });
+
+      results2.addEventListener("click", () => {
+        console.log("div");
+        results2.innerHTML += "div click<br />";
+      });
+      //键盘监听事件
+      document.addEventListener("keydown", (event) => {
+        console.log(`按下了键盘: ${event.key}`);
+        document.querySelector("#keydown").innerHTML =
+          `按下了键盘: ${event.key}<br />`;
+      });
+      document.addEventListener("keyup", (event) => {
+        console.log(`松开了键盘: ${event.key}`);
+        document.querySelector("#keyup").innerHTML =
+          `松开了键盘: ${event.key}<br />`;
+      });
+    </script>
+  </body>
+</html>

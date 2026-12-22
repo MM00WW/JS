@@ -39,16 +39,7 @@ email.addEventListener("focus", (event) => {
 });
 //设定打开页面时,焦点自动聚焦到邮箱输入框
 email.focus();
-// //冒泡事件监听
-// 点击按钮后,事件有内到外从下到上冒泡/传播,
-//按钮在div里面, 点击按钮时,会先触发按钮的点击事件,再触发div的点击事件
-const outerdiv = document.querySelector("div");
-outerdiv.addEventListener("click", () => {
-  console.log("div");
-});
-button.addEventListener("click", () => {
-  console.log("button");
-});
+
 const form = document.querySelector("form");
 form.addEventListener("submit", (event) => {
   event.preventDefault(); //阻止表单提交的默认行为
