@@ -205,6 +205,11 @@ body {
   outline: 2px solid var(--purple);
   outline-offset: 2px;
 }
+#hint {
+  color: red;
+  font-size: 12px;
+  margin-top: 4px;
+}
 
 /* ===== 小屏适配 ===== */
 @media (max-width: 420px) {

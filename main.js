@@ -1,0 +1,44 @@
+// //点击事件监听
+// const button = document.querySelector("button");
+// button.addEventListener("click", () => {
+//   const username = document.querySelector("#username")?.value;
+//   console.log(username);
+//   const city = document.querySelector('select[name="city"]')?.value;
+//   console.log(city);
+//   const gender = document.querySelector('input[name="gender"]:checked')?.value;
+//   console.log(gender);
+//   const hobbies = document.querySelectorAll('input[name="hobby"]:checked');
+//   //   const hobbiesValues = [];
+//   //   hobbies.forEach((hobby) => {
+//   //     hobbiesValues.push(hobby.value);
+//   //   });
+//   const hobbiesValues = Array.from(hobbies).map((hobby) => hobby.value);
+//   console.log(hobbiesValues);
+// });
+/*
+ * 输入事件监听:及时监听,没有变化就输出
+ */
+const email = document.querySelector("input[name='email']");
+email.addEventListener("input", (event) => {
+  console.log("input事件: " + event.target.value);
+});
+/*
+ * 输入变化事件监听,只有当鼠标移出的时候才输出
+ */
+email.addEventListener("change", (event) => {
+  console.log("change事件: " + event.target.value);
+});
+email.addEventListener("blur", (event) => {
+  if (event.target.value === "") {
+    document.querySelector("#hint").innerText = "邮箱不能为空";
+  }
+  // if (event.target.value !== "" && !event.target.value.includes("@")) {
+  //   document.querySelector("#hint").innerText = "邮箱格式不正确";
+  // }
+});
+email.addEventListener("focus", (event) => {
+  document.querySelector("#hint").innerText = "请输入邮箱地址";
+  document.querySelector("#hint").style.color = "green";
+});
+//设定打开页面时,焦点自动聚焦到邮箱输入框
+email.focus();
