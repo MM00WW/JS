@@ -3,7 +3,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>字符串处理</title>
-    <script src="main.js" defer></script>
   </head>
   <body>
     <h1>字符串处理</h1>
@@ -11,5 +10,16 @@
     <div id="result">Hello World JS</div>
     <br />
     <button id="btn" onclick="dosomething()">点击我</button>
+    <script>
+      //字符串处理
+      function dosomething() {
+        const raw = "Hello World JS";
+        const str = raw.trim().toLowerCase().replaceAll(" ", "-");
+        document.querySelector("#result").textContent = str;
+        console.log(str.length);
+      }
+      "7".padStart(3, "0"); // 007
+      "7".padEnd(3, "0"); // 700
+    </script>
   </body>
 </html>
